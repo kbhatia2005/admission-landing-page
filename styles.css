@@ -1,0 +1,1685 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+/* 1. Header Styling (Logos) */
+.main-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 20px; 
+    background-color: #ffffff;
+    border-bottom: 1px solid #eee; 
+}
+.main-header img {
+    height: 60px;
+    width: auto;
+}
+
+/* 2. Hero Section (Background Image) */
+.hero-section {
+    background-image: url('apjj.png'); 
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat; 
+    /* REMOVE: height: 1000px; */ 
+    /* ADD: min-height instead of fixed height to ensure it covers the background */
+    min-height: 900px; /* You can adjust this value if your image needs a minimum size */
+    width: 100%;
+    position: relative; 
+    padding-bottom: 50px; /* Add some padding at the bottom */
+}
+
+/* 3. Headings */
+/* 3. Headings */
+.header-container {
+    position: absolute; 
+    /* CHANGE: Instead of top: 20%, use a fixed value like 100px */
+    top: 100px; /* <--- Adjust this value to move the text up or down */
+    left: 50%; 
+    /* CHANGE: Only translate the left/x axis */
+    transform: translateX(-50%); 
+    text-align: center; 
+    width: 90%; 
+    /* Remove the old transform: translate(-50%, -20%); */
+}
+
+
+.main-heading {
+    font-family: 'Impact', 'Arial Black', sans-serif; 
+    color: #B92B27;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 10px; 
+}
+
+.sub-heading {
+    font-family: Arial, sans-serif; 
+    color: #4d4949;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.hero-section {
+    text-align: center;
+    padding: 50px 20px 50px 20px; /* extra bottom padding to push slider down */
+}
+
+.slider-container {
+    width: 600px;             /* slider width */
+    height: 500px;            /* increased height from 300px to 400px */
+    margin: 10px auto 0 auto; /* reduced top margin from 40px to 20px, centered horizontally */
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    position: relative;
+    /* slider moved slightly up by reducing top margin */
+}
+
+.slider-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+}
+
+.slider-container img.active {
+    opacity: 2;
+}
+
+/* Responsive for tablets */
+@media (max-width: 768px) {
+    .slider-container {
+        width: 90%;    /* smaller width on tablets */
+        height: 350px; /* increased from 250px to 350px */
+        margin: 20px auto 0 auto; /* reduced margin to move it slightly up */
+    }
+}
+
+/* Responsive for mobile phones */
+@media (max-width: 480px) {
+    .slider-container {
+        width: 100%;   /* full width */
+        height: 250px; /* increased from 200px to 250px */
+        margin: 15px auto 0 auto; /* slightly moved up */
+    }
+}
+.scholarship-section {
+    text-align: center;
+    margin: 20px auto 60px auto; /* reduced top margin from 40px to 20px to move it closer to slider */
+}
+
+.scholarship-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #222; /* dark color for normal text */
+    margin-bottom: 15px;
+}
+
+.scholarship-heading .highlight {
+    color: #b71c1c; /* dark red color for "100" */
+    font-weight: 900; /* bold */
+}
+
+.scholarship-description {
+    font-family: 'Roboto', sans-serif;
+    font-size: 16px;
+    color: #555;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.scholarship-images {
+    display: flex;
+    justify-content: center;
+    gap: 20px; /* space between the two boxes */
+}
+
+.image-box {
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.image-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.scholarship-heading {
+    font-family: 'Oswald', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #222; /* dark color for normal text */
+    margin-bottom: 15px;
+}
+
+.scholarship-heading .highlight {
+    color: #b71c1c;       /* dark red */
+    font-weight: 900;      /* extra bold */
+    font-size: 48px;       /* bigger than the rest of text */
+    display: inline-block; /* ensures proper alignment */
+    margin: 0 5px;         /* small spacing around "100" */
+}
+/* Reminder Box Pop-up */
+/* Reminder Box Pop-up */
+#reminder-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 240px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    padding: 15px;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    display: none; /* hidden initially */
+    z-index: 999;
+    opacity: 0;
+    animation: popup 0.5s forwards; /* fade-in animation */
+}
+
+/* Popup Animation */
+@keyframes popup {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Header with Close button */
+.reminder-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+#close-btn {
+    cursor: pointer;
+    font-size: 18px;
+    color: #b71c1c;
+    transition: transform 0.2s;
+}
+
+#close-btn:hover {
+    transform: rotate(90deg);
+}
+
+/* Countdown boxes */
+.countdown {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.time-box {
+    padding: 5px 8px;
+    border-radius: 8px;
+    width: 45px;
+    color: #fff;
+}
+
+.time-box.sky { background: #2e8540; } /* sky blue */
+.time-box.black { background: #222; }    /* black */
+
+.time-box span {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.time-box p {
+    margin: 0;
+    font-size: 10px;
+}
+
+/* Reminder Text */
+.reminder-text {
+    font-size: 12px;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+/* Call Button */
+.call-btn {
+    display: inline-block;
+    padding: 6px 10px;
+    font-size: 12px;
+    background: #b71c1c;
+    color: #fff;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    #reminder-box {
+        width: 220px;   /* chhota rakha */
+        bottom: 10px; 
+        right: 10px;   /* hamesha right corner me */
+    }
+    .countdown {
+        gap: 5px; /* boxes ke beech gap kam */
+    }
+    .time-box {
+        width: 40px;
+        height: 40px;
+        padding: 4px;
+    }
+}
+/* Reminder Box Pop-up */
+#reminder-box {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 240px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+    padding: 15px;
+    text-align: center;
+    font-family: 'Roboto', sans-serif;
+    display: none; /* hidden initially */
+    z-index: 999;
+    opacity: 0;
+    animation: popup 0.6s ease forwards, bounceIn 0.8s ease; /* pop effect */
+}
+
+/* Popup Animation */
+@keyframes popup {
+    from { opacity: 0; transform: translateY(20px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Extra Bounce Effect */
+@keyframes bounceIn {
+    0%   { transform: scale(0.8); }
+    60%  { transform: scale(1.1); }
+    80%  { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+/* Call Button */
+.call-btn {
+    display: inline-block;
+    padding: 8px 12px;
+    font-size: 14px;
+    background: #b71c1c;
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    animation: pulse 1.5s infinite; /* glowing effect */
+}
+
+/* Hover Effect on Call Button */
+.call-btn:hover {
+    background: #a00f0f;
+    transform: scale(1.1); /* thoda bada */
+    box-shadow: 0 4px 12px rgba(183,28,39,0.4);
+}
+
+/* Pulse Animation */
+@keyframes pulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 rgba(183,28,39, 0.5); }
+    50% { transform: scale(1.05); box-shadow: 0 0 15px rgba(183,28,39, 0.7); }
+    100% { transform: scale(1); box-shadow: 0 0 0 rgba(183,28,39, 0.5); }
+}
+.time-box span {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    animation: flip 5s infinite alternate;
+}
+@keyframes flip {
+    from { transform: rotateX(0deg); }
+    to { transform: rotateX(360deg); }
+}
+
+
+#reminder-box {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+
+
+/* ===== Enquiry Section ===== */
+.enquiry-section {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: #fff;
+  overflow: hidden;
+}
+
+/* Red side background */
+.enquiry-section .left-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 40%;
+  background: linear-gradient(180deg, #e53935, #d32f2f 70%);
+  border-top-right-radius: 40px;
+  border-bottom-right-radius: 40px;
+  z-index: 0;
+}
+
+/* Inner content wrapper */
+.enquiry-section .hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Text area */
+.hero-text {
+  color: #fff;
+  text-align: center;
+  padding: 0 20px;
+  margin-top: -80px;  /* 👈 Heading ko upar kar diya */
+}
+
+.hero-text .kicker {
+  font-size: 15px;   /* 👈 thoda chhota */
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.hero-text .headline {
+  font-size: 20px;   /* 👈 pehle 28px tha, ab chhota */
+  font-weight: 800;
+  margin: 8px 0;
+  text-transform: uppercase;
+}
+
+.hero-text .sub {
+  font-size: 13px;   /* 👈 thoda chhota */
+  opacity: 0.9;
+}
+
+/* Enquiry card */
+.card-wrap {
+  background: #fff;
+  padding: 25px 20px;
+  border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
+  max-width: 420px;
+  width: 100%;
+}
+
+.card-title {
+  font-size: 20px;   /* 👈 thoda chhota */
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 18px;
+  color: #222;
+}
+
+/* Form styles */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form input,
+.form select {
+  padding: 14px 16px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fafafa;
+  transition: all 0.2s ease;
+}
+
+.form input:focus,
+.form select:focus {
+  border-color: #c62828;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(214, 40, 40, 0.3);
+  outline: none;
+}
+
+/* Submit button */
+.submit {
+  background: linear-gradient(90deg, #e53935, #d32f2f);
+  color: #fff;
+  padding: 14px;
+  font-size: 15px;  /* 👈 thoda chhota */
+  font-weight: 700;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit:hover {
+  background: linear-gradient(90deg, #d32f2f, #b71c1c);
+}
+
+/* Consent text */
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 12px;  /* 👈 thoda chhota */
+  color: #444;
+}
+
+.consent input {
+  margin-top: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .enquiry-section .left-accent {
+        width: 100%;
+        height: 250px;
+        border-radius: 0 0 30px 30px;
+    }
+
+    .hero-text {
+        /* PULL THE TEXT BLOCK UP */
+        margin-top: -30px; /* <--- New Change: Pulls the text 30px higher */
+        margin-bottom: 20px; /* <--- Add some bottom space before the card */
+    }
+
+    .card-wrap {
+        /* ADJUST MARGIN TO KEEP THE CARD IN THE RIGHT PLACE BELOW THE TEXT */
+        margin-top: 0; /* <--- New Change: Remove the previous negative margin */
+    }
+}
+
+
+/* --- New Animation Keyframes --- */
+@keyframes slideInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.main-heading {
+    /* ... existing styles ... */
+    color: #B92B27;
+    font-size: 28px;
+    line-height: 1.2;
+    margin-bottom: 10px; 
+    
+    /* NEW: Animation */
+    opacity: 0;
+    animation: slideInDown 0.8s ease-out forwards;
+}
+
+.sub-heading {
+    /* ... existing styles ... */
+    color: #4d4949;
+    font-size: 16px;
+    margin-bottom: 20px;
+
+    /* NEW: Animation with a slight delay */
+    opacity: 0;
+    animation: slideInDown 0.8s ease-out 0.3s forwards; /* 0.3s delay */
+}
+
+/* Scholarship Heading */
+.scholarship-heading {
+    /* ... existing styles ... */
+    /* NEW: Animation */
+    opacity: 0;
+    animation: slideInUp 0.8s ease-out 0.5s forwards; 
+}
+
+/* Scholarship Description */
+.scholarship-description {
+    /* ... existing styles ... */
+    /* NEW: Animation */
+    opacity: 0;
+    animation: slideInUp 0.8s ease-out 0.7s forwards; 
+}
+/* Hero Text elements (Kicker, Headline, Sub) */
+.hero-text .kicker {
+    /* ... existing styles ... */
+    /* NEW: Animation */
+    opacity: 0;
+    animation: slideInUp 0.8s ease-out 0.1s forwards; 
+}
+
+.hero-text .headline {
+    /* ... existing styles ... */
+    /* We will use the existing slideUp keyframe, just update the delay */
+    animation: slideUp 0.8s ease forwards; /* Existing animation */
+    animation-delay: 0.3s; /* Add delay */
+    opacity: 0;
+}
+
+.hero-text .sub {
+    /* ... existing styles ... */
+    /* NEW: Animation */
+    opacity: 0;
+    animation: slideInUp 0.8s ease-out 0.5s forwards; 
+}
+
+/* Remove ALL existing animations from hero-text elements */
+
+.hero-text .kicker,
+.hero-text .headline,
+.hero-text .sub,
+.card-wrap {
+    /* Initially hide the element and move it down */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out; /* Prepare for smooth transition */
+}
+
+/* This class is added by JavaScript when the user scrolls to it */
+.enquiry-section.is-visible .hero-text .kicker,
+.enquiry-section.is-visible .hero-text .headline,
+.enquiry-section.is-visible .hero-text .sub,
+.enquiry-section.is-visible .card-wrap {
+    /* Animate to visible position */
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add staggered delay for a better effect */
+.enquiry-section.is-visible .hero-text .kicker { transition-delay: 0.1s; }
+.enquiry-section.is-visible .hero-text .headline { transition-delay: 0.3s; }
+.enquiry-section.is-visible .hero-text .sub { transition-delay: 0.5s; }
+.enquiry-section.is-visible .card-wrap { transition-delay: 0.7s; }
+
+/* ===== Chatbot Styles (Left-Aligned Avatar & WhatsApp-Style Chat Window) ===== */
+
+/* Overall Container Position */
+#munik-chat-container {
+    position: fixed;
+    top: 100px; /* Slightly down from the top */
+    left: 20px; /* Aligned to the far left */
+    z-index: 1000;
+    font-family: 'Roboto', sans-serif;
+    display: flex; /* Allow avatar and pop-up to sit side-by-side */
+    align-items: center; /* Vertically align items in the container */
+}
+
+/* Chat Button (Tiny Avatar Dot) */
+#munik-chat-button {
+    width: 45px; 
+    height: 45px;
+    border-radius: 50%;
+    background-color: #00bcd4; 
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+    z-index: 1002; 
+    
+    /* Good Glow Shadow for the Avatar */
+    box-shadow: 0 0 15px rgba(39, 207, 95, 0.7), 
+                0 4px 10px rgba(0,0,0,0.2); 
+
+    overflow: hidden; 
+    border: 3px solid #fff; 
+    
+    /* Starting position for animation (slide from left) */
+    transform: translateX(-100px); 
+    opacity: 0;
+}
+
+#munik-chat-button.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Style to make the image fill the button */
+#munik-chat-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 50%; 
+}
+
+/* Initial Pop-up Message Bubble (Horizontal Rectangle) - UNCHANGED */
+#initial-popup {
+    padding: 10px 15px; 
+    background-color: #04844e; 
+    color: #ffffff; 
+    border-radius: 8px; 
+    width: 320px; 
+    max-width: calc(100vw - 120px); 
+    font-size: 14px; 
+    line-height: 1.4;
+    cursor: pointer;
+    font-weight: 500;
+    display: flex; 
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 10px; 
+    white-space: nowrap; 
+    
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2); 
+    
+    opacity: 0;
+    transform: translateX(-10px); 
+    transition: all 0.4s ease;
+    z-index: 1000;
+}
+
+#initial-popup.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Close Button in the Pop-up */
+.popup-close {
+    font-size: 20px;
+    color: #ffffff; 
+    margin-left: 10px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.popup-close:hover {
+    color: #e3f2fd; 
+}
+
+#initial-popup::before {
+    /* Chaunch (Pointing LEFT) */
+    content: '';
+    position: absolute;
+    left: -6px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent; 
+    border-bottom: 6px solid transparent; 
+    border-right: 6px solid #00bcd4; 
+    z-index: 1001; 
+}
+
+/* ---------------------------------------------------- */
+/* ===== 2. WHATSAPP STYLE CHAT WINDOW START ===== */
+/* ---------------------------------------------------- */
+
+#munik-chat-window {
+    width: 330px; /* Slightly wider for modern feel */
+    height: 480px; /* Taller */
+    background: #e5ddd5; /* Very light beige/WhatsApp background color */
+    border-radius: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 55px; 
+    left: 0; 
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 999; 
+}
+
+#munik-chat-window.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Chat Header (Title Bar) - WhatsApp green/teal */
+.chat-header {
+    background-color: #075e54; /* Dark WhatsApp Green */
+    color: #ffffff;
+    padding: 12px 15px;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+/* Chat Body (Message Area) */
+.chat-body { 
+    background-color: #e5ddd5; /* Background color for chat area */
+    /* Add a subtle background image if desired, like the WhatsApp wallpaper */
+    /* background-image: url('whatsapp-wallpaper.png'); */
+    /* background-size: cover; */
+    flex-grow: 1;
+    padding: 10px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+
+/* Chat Messages */
+.chat-message {
+    max-width: 80%;
+    padding: 8px 10px;
+    border-radius: 8px;
+    margin-bottom: 7px;
+    line-height: 1.3;
+    box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.1); /* Subtle message shadow */
+}
+
+/* Bot Message (Left bubble - Light Gray/White) */
+.bot-message {
+    background-color: #ffffff; 
+    color: #1f2d35; /* Dark text */
+    margin-right: auto;
+    border-bottom-left-radius: 0; /* Squared corner */
+}
+
+/* User Message (Right bubble - Light Green/Teal) */
+.user-message {
+    background-color: #dcf8c6; /* WhatsApp Light Green */
+    color: #1f2d35;
+    margin-left: auto; /* Push to the right */
+    border-bottom-right-radius: 0; /* Squared corner */
+}
+
+/* Chat Footer (Input Area) */
+.chat-footer {
+    display: flex;
+    padding: 8px;
+    border-top: 1px solid #ddd;
+    background-color: #f7f7f7; /* Very light gray footer */
+}
+
+#user-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 20px;
+    margin-right: 8px;
+    outline: none;
+    font-size: 14px;
+    background-color: #ffffff; /* White input box */
+}
+
+#send-button {
+    background-color: #075e54; /* Dark WhatsApp Green */
+    color: white;
+    border: none;
+    border-radius: 50%; /* Round Send button */
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 18px;
+    line-height: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#send-button::after {
+    /* Optional: Use a unicode character for the send icon (e.g., paper plane) */
+    content: '▶'; 
+    transform: rotate(-30deg) translateY(2px) translateX(1px); /* Rotate to look like a plane */
+}
+#send-button:hover:not(:disabled) {
+    background-color: #128c7e; /* Lighter shade on hover */
+}
+#send-button:disabled {
+    background-color: #ccc; 
+    cursor: not-allowed;
+}
+:root {
+    --primary-color: #002d62;      /* Deep CGC Blue */
+    --accent-color: #e50027;       /* CGC Red */
+    --text-light: #fff;
+    --text-dark: #333;
+    --bg-dark: #1f2739;
+    --card-bg: #fff;
+    --border-radius-large: 20px;
+}
+
+/* ---------------------------------- */
+/* SCHOLARSHIP SECTION                */
+/* ---------------------------------- */
+.scholarship-lines {
+    width: 100%;
+    margin: 0;
+    padding: 20px 0; 
+    background-color: var(--bg-dark);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+    border-top-left-radius: var(--border-radius-large);
+    border-top-right-radius: var(--border-radius-large);
+}
+
+.scholarship-lines h2 {
+    color: var(--text-light);
+    font-size: 1.8em;
+    font-weight: 700;
+    margin: 0 0 5px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0; /* animation start hidden */
+}
+
+.scholarship-lines .section-subtitle {
+    color: #cccccc;
+    font-size: 1em;
+    margin: 0 0 10px 0;
+    opacity: 0; /* animation start hidden */
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding-bottom: 5px;
+}
+
+.scholarship-list {
+    max-width: 95%;
+    margin: 0 auto;
+    padding: 0 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.scholarship-list p {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    margin: 0;
+    background-color: var(--card-bg);
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95em;
+    border-left: 4px solid transparent;
+    opacity: 0; /* animation start hidden */
+    transition: background-color 0.3s ease, border-left-color 0.3s ease;
+}
+
+.scholarship-list p:nth-child(even) {
+    background-color: #f5f5f5;
+}
+
+.scholarship-list p:hover {
+    background-color: #e6f0ff;
+    border-left-color: var(--primary-color);
+}
+
+.scholarship-list p:first-child {
+    background-color: var(--accent-color);
+    color: var(--text-light);
+    font-weight: 700;
+    border-left-color: var(--text-light);
+}
+
+.scholarship-list span {
+    font-weight: 700;
+    font-size: 1.1em;
+    color: var(--accent-color);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: rgba(229,0,39,0.1);
+}
+
+.scholarship-list p:first-child span {
+    color: var(--text-light);
+    background-color: rgba(255,255,255,0.2);
+}
+
+.apply-btn {
+    display: block;
+    width: 90%;
+    max-width: 350px;
+    margin: 10px auto 0 auto;
+    padding: 10px 0;
+    background-color: var(--accent-color);
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 5px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: background-color 0.3s ease;
+}
+
+/* ---------------------------------- */
+/* GLOBAL OPPORTUNITIES SECTION       */
+/* ---------------------------------- */
+/* Custom properties (assuming you've defined these earlier) */
+:root {
+    --primary-color: #002d62;      /* Deep Blue */
+    --accent-color: #e50027;       /* Dark Red for numbers */
+    --text-color-light: #ffffff;   /* Used for labels against dark background */
+    --text-color-dark: #333;       /* Used for labels against white background */
+    --card-bg: #ffffff;            /* White background */
+    --bg-dark: #1f2739;            /* Dark background (used for labels now) */
+}
+
+
+/* --- GLOBAL OPPORTUNITIES SECTION STYLING (Margin/Padding Reduced) --- */
+
+.global-opportunities {
+    width: 100%;
+    margin: 0;
+    padding: 30px 20px; /* Reduced top padding from 40px to 30px */
+    background-color: var(--card-bg);
+    text-align: center;
+    font-family: 'Arial', sans-serif;
+}
+
+.global-opportunities .content-wrapper {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- HEADING ADJUSTMENT (Smaller and Bolder) --- */
+.global-heading {
+    font-size: 1.5em; /* Reduced font size from 1.8em to 1.5em */
+    font-weight: 800; /* Made bolder from 700 to 800 */
+    color: var(--primary-color);
+    margin-bottom: 20px; /* Reduced bottom margin from 30px to 20px */
+    text-transform: uppercase;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* --- BOX ADJUSTMENTS (White BG, Dark Label BG, New Colors) --- */
+.stat-box {
+    background-color: var(--card-bg); /* Changed to WHITE background */
+    color: var(--text-color-dark); /* Changed text color to dark for readability */
+    padding: 15px 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    text-align: center;
+    opacity: 0; /* hidden initially (for JS animation) */
+    transform: scale(0.9);
+    transition: transform 0.3s ease;
+    border: 1px solid #eee; /* Added a subtle border */
+}
+
+.stat-box:hover {
+    transform: scale(1.05);
+}
+
+/* --- NUMBER ADJUSTMENT (Dark Red Color) --- */
+.stat-number {
+    font-size: 2.2em; /* Increased slightly for impact */
+    font-weight: 900;
+    color: var(--accent-color); /* Changed to DARK RED */
+    line-height: 1.1;
+}
+
+.stat-label {
+    /* The label text itself will remain small and will sit on the white box */
+    font-size: 0.9em;
+    font-weight: 600; /* Slightly bolder label */
+    margin-top: 5px;
+    color: var(--text-color-dark);
+    text-transform: uppercase;
+}
+
+/* Add a colored background band for the label to make it pop */
+.stat-box::after {
+    content: attr(data-label); /* Use the data-label attribute for the text */
+    display: block;
+    margin: 10px -10px -15px -10px; /* Negative margin to span full box width */
+    padding: 5px 0;
+    background-color: var(--primary-color); /* Deep Blue background for the label band */
+    color: var(--text-color-light); /* White text on blue */
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    font-size: 0.8em;
+    font-weight: 500;
+}
+
+/* Animation class needed for JavaScript trigger */
+.stat-box.slide-in {
+    animation: slideInUp 0.6s ease-out forwards;
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* RESPONSIVENESS for 4 boxes on large screens */
+@media (min-width: 1000px) {
+    .stats-grid {
+        grid-template-columns: repeat(4, 1fr); /* 4 per row on wide screens */
+    }
+}
+
+/* Animation classes */
+.scholarship-lines.animate h2,
+.scholarship-lines.animate .section-subtitle,
+.scholarship-lines.animate .scholarship-list p,
+.scholarship-lines.animate .apply-btn,
+.stat-box.slide-in {
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+/* Keyframes */
+@keyframes slideInUp {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+.why-choose-apg {
+    padding: 80px 20px;
+    background-color: #f8f4f0;
+    text-align: center;
+}
+.section-title-darkbrown {
+    font-size: 36px;
+    color: #5a2b0f; /* Dark Brown */
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+.section-description {
+    font-size: 18px;
+    max-width: 800px;
+    margin: auto;
+    color: #333;
+}
+
+/* Overlay */
+.popup {
+  display: none; 
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: fadeIn 0.5s ease;
+}
+
+/* Popup box */
+.popup-content {
+  position: relative;
+  background: #fff;
+  padding: 35px 25px;
+  border-radius: 16px;
+  width: 380px;
+  max-width: 90%;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25);
+  text-align: center;
+  animation: scaleUp 0.4s ease;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Heading */
+.popup-content h2 {
+  font-size: 22px;
+  font-weight: bold;
+  color: #002d62;
+  margin-bottom: 5px;
+}
+
+.sub-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 18px;
+}
+
+/* Close button */
+.close-btn {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #444;
+  transition: 0.3s;
+}
+
+.close-btn:hover {
+  color: #e50027;
+}
+
+/* Form inputs */
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  border-color: #002d62;
+  outline: none;
+  box-shadow: 0 0 6px rgba(0,45,98,0.2);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #002d62, #004aad);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.submit-btn:hover {
+  background: linear-gradient(135deg, #e50027, #b1001f);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.popup {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  width: 320px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+  text-align: center;
+  position: relative;
+  animation: popin 0.6s ease;
+}
+
+.popup-content h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  font-weight: bold;
+  color: #e50027;
+}
+
+.popup-content form input,
+.popup-content form select {
+  width: 100%;
+  padding: 9px;
+  margin: 6px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.popup-content form button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  background: #e50027;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.popup-content form button:hover {
+  background: #c4001f;
+  transform: scale(1.05);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+  color: #333;
+}
+
+@keyframes popin {
+  from { transform: scale(0.7); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+/* --- General Body and Section Styles --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; 
+}
+
+/* The main container matching the dark blue color */
+.recruitment-section {
+    background-color: #001f40; /* Dark blue from your image */
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.recruitment-section h1 {
+    font-size: 2.2em;
+    margin-bottom: 50px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+
+/* --- Company Logos Carousel (Scrolling Effect) --- */
+.logo-carousel {
+    width: 100%;
+    overflow: hidden; /* Hides the logos that are outside the view */
+    margin: 50px auto;
+    white-space: nowrap; 
+    display: flex;
+    align-items: center;
+}
+
+/* This is the element that gets animated to scroll */
+.company-logos-track {
+    display: flex; 
+    /* Apply the animation */
+    animation: scrollLogos 25s linear infinite; /* 25s for speed, adjust as needed */
+}
+
+.company-logo {
+    flex-shrink: 0; /* Prevents logos from shrinking when space is tight */
+    width: 180px; 
+    height: 80px; 
+    background-color: white; /* White box for the logo */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 15px; /* Spacing between logos */
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
+}
+
+.company-logo img {
+    max-width: 80%; 
+    max-height: 70%;
+    object-fit: contain; 
+}
+
+/* Keyframes for the scrolling animation */
+@keyframes scrollLogos {
+    0% {
+        transform: translateX(0%); /* Start position */
+    }
+    100% {
+        transform: translateX(-50%); /* End position: scrolls half its width for a seamless loop */
+    }
+}
+
+
+
+
+.stat-item {
+    background-color: #001f40; /* Same dark blue background */
+    padding: 30px 15px;
+    text-align: center;
+    border-right: 1px solid #333; /* Vertical line */
+    border-bottom: 1px solid #333; /* Horizontal line */
+}
+
+/* Remove border on the edges for a clean look */
+.stat-item:nth-child(2n) {
+     border-right: none;
+}
+.stat-item:nth-child(5), .stat-item:nth-child(6) {
+    border-bottom: none;
+}
+
+.stat-value {
+    font-size: 2.2em; 
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-description {
+    font-size: 0.9em;
+    color: #ccc; 
+}
+
+
+
+/* --- NEW SECTION: DISCIPLINES ELIGIBLE (Bigger Red "Scholarship" Text, Small Boxes) --- */
+
+/* 1. SECTION STYLING */
+.cgcuet-scholarship-section {
+    padding: 40px 15px; /* Reduced section padding */
+    background-color: #f4f7f9; 
+    text-align: center;
+    overflow: hidden; 
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* 2. UNIQUE ANIMATION TARGET CONTAINER */
+.cgcuet-scholarship-section .cgcuet-scholarship-content {
+    max-width: 750px; 
+    margin: 0 auto;
+}
+
+/* 3. HEADING STYLING (Dark Blue & Bold, with Red Scholarship Highlight) */
+.section-title {
+    font-size: 1.8em; 
+    color: #002d62; /* Deep Blue */
+    margin-bottom: 30px; 
+    font-weight: 700; 
+    text-transform: none; 
+    letter-spacing: normal;
+    position: relative;
+    padding-bottom: 8px;
+}
+
+/* Highlight "Scholarship" text */
+.section-title .highlight-scholarship { /* NEW CLASS FOR HIGHLIGHT */
+    color: #e50027; /* Accent Red */
+    font-size: 1.2em; /* Bigger than rest of the heading */
+    font-weight: 900; /* Even bolder */
+    padding: 0 5px; /* Small padding around it */
+}
+
+/* Underline effect for the title */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px; 
+    height: 3px;
+    background-color: #e50027; /* Accent Red */
+    border-radius: 2px;
+}
+
+/* 4. LIST STYLING (Small Boxes) */
+.discipline-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 12px; 
+}
+
+.discipline-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 10px; /* Reduced padding for smaller boxes */
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); 
+    border-left: 4px solid #002d62; 
+    transition: all 0.3s ease;
+}
+
+.discipline-item:hover {
+    transform: translateY(-2px); 
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    border-left-color: #e50027; 
+}
+
+.discipline-item .icon {
+    font-size: 1.4em; 
+    margin-right: 10px; 
+    color: #e50027; 
+}
+
+.discipline-item p {
+    margin: 0;
+    font-size: 0.9em; 
+    color: #333;
+    line-height: 1.3;
+}
+
+.discipline-item p strong {
+    color: #002d62;
+}
+
+/* 5. SCROLL ANIMATION STYLING (Kept the same) */
+
+.cgcuet-scholarship-content { 
+    opacity: 0;
+    transform: translateX(100px); 
+    transition: opacity 1s ease-out, transform 1s ease-out;
+}
+
+.cgcuet-scholarship-content.is-visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.cgcuet-scholarship-content.is-visible .discipline-item {
+    animation: fadeInSlideUp 0.6s ease-out forwards;
+    opacity: 0; 
+    transform: translateY(15px); 
+}
+
+/* (The :nth-child delays and keyframes remain the same for staggering effect) */
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(1) { animation-delay: 0.2s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(2) { animation-delay: 0.3s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(3) { animation-delay: 0.4s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(4) { animation-delay: 0.5s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(5) { animation-delay: 0.6s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(6) { animation-delay: 0.7s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(7) { animation-delay: 0.8s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(8) { animation-delay: 0.9s; }
+.cgcuet-scholarship-content.is-visible .discipline-item:nth-child(9) { animation-delay: 1.0s; }
+
+
+@keyframes fadeInSlideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- MEDIA QUERY for smaller screens --- */
+@media (max-width: 768px) {
+    .discipline-list {
+        grid-template-columns: 1fr; 
+        gap: 8px;
+    }
+    .discipline-item {
+        padding: 6px 8px;
+    }
+    .section-title .highlight-scholarship {
+        font-size: 1.1em; /* Slightly smaller on mobile */
+    }
+}
+/* --- GLOBAL RESET & BASE STYLES --- */
+html, body {
+    margin: 0; /* FIXES THE EXTRA WHITE SPACE */
+    padding: 0;
+    width: 100%;
+}
+body {
+    /* ... other body styles ... */
+    overflow-x: hidden; /* For smooth animations */
+}
+* {
+    box-sizing: border-box;
+}
+/* --- NEW SECTION: FULL WIDTH IMAGE --- */
+.full-width-image-section {
+    padding: 0; /* No padding on the section itself, image fills it */
+    background-color: #f4f7f9; /* Match page background */
+    overflow: hidden; /* Ensure image doesn't overflow */
+}
+
+.full-width-image-section .image-container {
+    width: 100%;
+    /* You can add a max-width if you don't want the image to stretch too much on very large screens */
+    /* max-width: 1400px; */ 
+    /* margin: 0 auto; */ /* Center the container if max-width is applied */
+    
+    /* Add some internal padding if you want space around the image within the container */
+    padding: 20px 0; /* 20px top/bottom padding, 0 left/right */
+    text-align: center; /* Ensures image is centered if it's smaller than container */
+}
+
+.full-width-image-section img {
+    width: 100%; /* Image takes full width of its container */
+    max-width: 100%; /* Ensures image doesn't go beyond its original size if too small */
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Remove extra space below image */
+    border-radius: 10px; /* Slightly rounded corners for a modern look */
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1); /* Soft shadow for depth */
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .full-width-image-section .image-container {
+        padding: 15px 0; /* Adjust padding for smaller screens */
+    }
+    .full-width-image-section img {
+        border-radius: 8px; /* Slightly smaller border-radius on mobile */
+    }
+}
+/* --- NEW SECTION: CONTACT ADDRESS & MAP --- */
+
+.contact-address-section {
+    padding: 50px 0;
+    background-color: #f8f8f8;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    text-align: center;
+}
+
+.contact-details-container {
+    max-width: 1100px;
+    margin: 0 auto 40px auto;
+    padding: 0 20px;
+}
+
+.contact-heading {
+    font-size: 2.5em;
+    color: #333;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.address-box, .contact-box {
+    display: inline-block;
+    width: 45%; /* Side-by-side on desktop */
+    margin: 0 2%;
+    padding: 20px;
+    vertical-align: top;
+    text-align: left;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.address-box:hover, .contact-box:hover {
+    transform: translateY(-5px);
+}
+
+.address-box .icon, .contact-box .icon {
+    font-size: 2em;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.address-box h3, .contact-box h3 {
+    font-size: 1.4em;
+    color: #e50027; /* Red Highlight */
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.address-box p, .contact-box p {
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.contact-box a {
+    color: #007bff; /* Blue link */
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.contact-box a:hover {
+    color: #0056b3;
+}
+
+
+/* Google Map Styling */
+.map-container {
+    width: 100%;
+    /* Max-width to make the map look better on ultra-wide screens */
+    max-width: 1400px; 
+    margin: 0 auto; 
+}
+
+.map-container iframe {
+    /* Ensure the map iframe fills the container */
+    width: 100%;
+    display: block;
+}
+
+/* Media Queries for Mobile */
+@media (max-width: 900px) {
+    .contact-heading {
+        font-size: 2em;
+    }
+    .address-box, .contact-box {
+        width: 96%;
+        display: block;
+        margin: 15px auto;
+    }
+    .map-container iframe {
+        height: 300px; /* Map height reduced on mobile */
+    }
+}
